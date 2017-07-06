@@ -124,7 +124,7 @@ Blending consists of colors adjustment between images to compensate for exposure
 ## Next steps
 
 In future stitch will first group images in several clusters based on latitude and longitude to create intermediary results which will then be stitched to final image.
-Also it is planned to support [Image Georeferencing] (https://en.wikipedia.org/wiki/Georeferencing) so that resulting images can be used in any GIS software such as QGIS, GeoServer and so on.
+Also it is planned to support [Image Georeferencing](https://en.wikipedia.org/wiki/Georeferencing) so that resulting images can be used in any GIS software such as QGIS, GeoServer and so on.
 
 
 
