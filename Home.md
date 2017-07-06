@@ -31,8 +31,6 @@ There are several interesting algorithms for this purpose as [SIFT](https://en.w
 
 ```
 
-```
-
 ### Feature description
 
 After features of interest have been detected, they should be described so later they can be matched across different images.(This is often done in the same step as feature detection).
