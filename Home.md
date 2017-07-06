@@ -75,11 +75,34 @@ Image registration involves matching features in a set of images or using direct
 
       (Calib3d/findHomography   matK1 matK2 Calib3d/RANSAC 10))))
 
+```
+
+###Alignment
+
+After Homography matrix is found, alignment process is initiated to transform an image to match the view point of the other image it is being composted with. Alignment in simple terms is a change in the coordinates system so that it adopts a new coordinate system which outputs image matching the required viewpoint.
+
+```clojure
+
+(defn stitch2 [img-a img-b]
+  (let [res (Mat.)
+        homography (calculate-homography img-a img-b)
+        inverse-h (inverse homography)
+        dimensions (find-dimensions inverse-h img-a)
+        s (Size. (int (* (:max_y dimensions) S-SCALE)) (int (* (:max_x dimensions) S-SCALE)))
+        move_h (create-move-homography inverse-h img-a)
+        mod_inv_h (matrix-multiplication move_h inverse-h)
+        res1 (Mat.)
+        res2 (Mat.)]
+        (warp-perspective img-a move_h s res1)
+        (warp-perspective img-b mod_inv_h s res2)
+        (let [result (Mat/zeros (.rows res1) (.cols res1) CvType/CV_8UC3)
+              mask (bitwise_not (threshold res2 0 255))
+              result1 (add res1 result  mask)
+              final-img (add res2 result1)]
+              final-img)))
 
 
 ```
-###
-
 
 
 
