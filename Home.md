@@ -83,6 +83,22 @@ After Homography matrix is found, alignment process is initiated to transform an
 
 ```clojure
 
+(defn warp-perspective
+  ([img h s] (warp-perspective img h s (Mat.)))
+  ([img h s res]
+    (Imgproc/warpPerspective img res h s)
+    res))
+
+
+```
+
+### Blending
+
+Blending consists of colors adjustment between images to compensate for exposure differences. This is often done with bluring of those areas where images intersect.
+
+## Stitching function
+```clojure
+
 (defn stitch2 [img-a img-b]
   (let [res (Mat.)
         homography (calculate-homography img-a img-b)
@@ -102,11 +118,8 @@ After Homography matrix is found, alignment process is initiated to transform an
               final-img)))
 
 
+
 ```
-
-### Blending
-
-Blending consists of colors adjustment between images to compensate for exposure differences. This is often done with bluring of those areas where images intersect.
 
 ## Next steps
 
