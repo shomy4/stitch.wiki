@@ -33,11 +33,11 @@ There are several interesting algorithms for this purpose as [SIFT](https://en.w
 
 ### Feature description
 
-After features of interest have been detected, they should be described so later they can be matched across different images.(This is often done in the same step as feature detection).
+After features of interest have been detected, they should be described so later they can be matched across different images.(This is often done in the same step as feature detection). So once you have the features and its description, you can find same features in other images and align them, stitch them or do whatever you want.
 
 ### Registration
 
-Image registration involves matching features in a set of images or using direct alignment methods to search for image alignments that minimize the sum of absolute differences between overlapping pixels. Even after matching features across images, there can still be some outliers(false matches) which must be eliminated in order to successfully stitch image.To estimate a robust model from the data [RANSAC](https://en.wikipedia.org/wiki/Random_sample_consensus) method is used. This method calculates [Fundamental matrix](https://en.wikipedia.org/wiki/Fundamental_matrix_%28computer_vision%29) which is used to relate points from one image to another image.
+Image registration involves features matching in a set of images or using direct alignment methods to search for image alignments that minimize the sum of absolute differences between overlapping pixels. Even after matching features across images, there can still be some outliers(false matches) which must be eliminated in order to successfully stitch image.To estimate a robust model from the data [RANSAC](https://en.wikipedia.org/wiki/Random_sample_consensus) method is used. This method calculates [Fundamental matrix](https://en.wikipedia.org/wiki/Fundamental_matrix_%28computer_vision%29) which is used to relate points from one image to another image.
 
 ```clojure
 
