@@ -77,7 +77,7 @@ Image registration involves matching features in a set of images or using direct
 
 ```
 
-###Alignment
+### Alignment
 
 After Homography matrix is found, alignment process is initiated to transform an image to match the view point of the other image it is being composted with. Alignment in simple terms is a change in the coordinates system so that it adopts a new coordinate system which outputs image matching the required viewpoint.
 
